@@ -12,7 +12,7 @@ dependencies = [
     "python-hostlist>=2.3.0",
 ]
 name = "sshreader"
-version = "7.0.0"
+version = "7.0.1"
 description = "Multi-threading/processing wrapper for Paramiko"
 readme = "README.md"
 classifiers = [
@@ -54,7 +54,7 @@ test = [
     "ty>=0.0.60",
 ]
 docs = [
-    "sphinx<8,>=7",
+    "sphinx>=7,<10",
 ]
 
 [tool.ruff.lint]

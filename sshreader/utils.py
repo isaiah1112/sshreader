@@ -451,8 +451,8 @@ def sshread(serverjobs: list[ServerJob], pcount: int | None = None, tcount: int 
         try:
             message = result_queue.get(timeout=0.1)
         except Empty:
-            if progress_bar:
-                bar.update(item_counter.value)  # ty:ignore[unresolved-attribute]
+            if bar is not None and item_counter is not None:
+                bar.update(item_counter.value)
             if not any(worker.is_alive() for worker in workers):
                 break
             continue
@@ -463,8 +463,8 @@ def sshread(serverjobs: list[ServerJob], pcount: int | None = None, tcount: int 
             worker_failures.append(message)
         else:
             results.append(message)
-        if progress_bar:
-            bar.update(item_counter.value)  # ty:ignore[unresolved-attribute]
+        if bar is not None and item_counter is not None:
+            bar.update(item_counter.value)
 
     for thread in threads:
         thread.join()
@@ -476,8 +476,8 @@ def sshread(serverjobs: list[ServerJob], pcount: int | None = None, tcount: int 
             process_failures.append(f'worker process exited with code {process.exitcode}')
         process.close()
 
-    if progress_bar:
-        bar.finish()  # ty:ignore[unresolved-attribute]
+    if bar is not None:
+        bar.finish()
 
     task_queue.close()
     result_queue.close()
