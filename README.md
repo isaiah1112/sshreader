@@ -1,6 +1,7 @@
 ![SSHreader logo](./logo.png)
 
 [![Python Tests](https://github.com/isaiah1112/sshreader/actions/workflows/lint_and_test.yml/badge.svg)](https://github.com/isaiah1112/sshreader/actions/workflows/lint_and_test.yml)
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/isaiah1112/sshreader?utm_source=readme&utm_medium=badge)
 
 # SSHreader
 
